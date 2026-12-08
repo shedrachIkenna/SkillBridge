@@ -7,7 +7,9 @@ authors = [
     { name = "Shedrach Nwali", email = "Shedrach686@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 skillbridge = "skillbridge:main"
