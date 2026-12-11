@@ -15,7 +15,7 @@ ship inside the logged model in M2.
 ## Free Edition check 2: serving endpoints
 Docs (updated 16 Nov 2026): "Limits on the number of active endpoints", no number.
 No GPU serving, no custom models for batch inference.
-Serving page: no custom endpoints (table empty; the 9 Databricks-owned endpoints are only visible via the API). Create button: <present and clickable / greyed out / missing>.
+Serving page: no custom endpoints (table empty; the 9 Databricks-owned endpoints are only visible via the API). 
 Answer: to be tested in M2 by serving the embedder, then trying a second endpoint.
 
 ## Other limits that affect the plan
@@ -35,4 +35,5 @@ Answer: to be tested in M2 by serving the embedder, then trying a second endpoin
 - Working directory not guaranteed: use absolute paths in notebooks.
 - %pip installs last one session: every notebook starts with a pinned %pip cell.
 - No compute env vars: the M10 job needs secrets or job parameters for keys.
-- Serverless versions (11 Dec 2026): <paste the output of the version cell>
+- Serverless versions (11 Dec 2026): python 3.12.3, mlflow-skinny 3.12.0 (full mlflow not installed), pandas 2.3.3, databricks-sdk 0.122.0, torch and transformers not installed.
+- Pins for M2: mlflow==3.12.0, pandas==2.3.3; torch and transformers to be chosen and pinned in M2.

@@ -202,7 +202,7 @@ The biggest risk is Free Edition limits, so M0 checks them before anything is bu
 | Risk | Likelihood | Fallback |
 | --- | --- | --- |
 | Free Edition allows too few active endpoints | Medium | Serve embedder and salary model from one PyFunc, or run the salary model in batch only |
-| Notebooks cannot reach Adzuna or the LLM | High | Fetch jobs outside Databricks with GitHub Actions; call the LLM from the backend, not from Databricks |
+| Notebooks cannot reach Adzuna or the LLM | Low (tested 11 Dec 2026: reachable) | Fetch jobs outside Databricks with GitHub Actions; call the LLM from the backend, not from Databricks |
 | Cold starts make the first request take minutes | High | Warming up message in the UI; accept it for the MVP |
 | Adzuna rate limits cap the data | Medium | Fetch fewer categories, spread calls across nights |
 | CVs are personal data under UK GDPR | Certain | Process in memory, store nothing, privacy notice, consent for any CV used in evaluation |
