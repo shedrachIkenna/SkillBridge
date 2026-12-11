@@ -15,7 +15,7 @@ ship inside the logged model in M2.
 ## Free Edition check 2: serving endpoints
 Docs (updated 16 Nov 2026): "Limits on the number of active endpoints", no number.
 No GPU serving, no custom models for batch inference.
-Serving page: <what you saw>
+Serving page: no custom endpoints (table empty; the 9 Databricks-owned endpoints are only visible via the API). Create button: <present and clickable / greyed out / missing>.
 Answer: to be tested in M2 by serving the embedder, then trying a second endpoint.
 
 ## Other limits that affect the plan
@@ -29,3 +29,10 @@ Answer: to be tested in M2 by serving the embedder, then trying a second endpoin
 - salary_min is present even on predicted salaries: only the flag tells real from estimated.
 - what=data matches company names: fetch by category, dedupe on title, company, location.
 - 14 of 20 ads had a real salary (too small a sample to trust).
+
+## Serverless compute notes (docs updated 23 Nov 2026)
+- DBFS is limited: use Unity Catalog volumes (/Volumes/workspace/skillbridge/...).
+- Working directory not guaranteed: use absolute paths in notebooks.
+- %pip installs last one session: every notebook starts with a pinned %pip cell.
+- No compute env vars: the M10 job needs secrets or job parameters for keys.
+- Serverless versions (11 Dec 2026): <paste the output of the version cell>
