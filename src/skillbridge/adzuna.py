@@ -22,3 +22,23 @@ def list_categories() -> dict[str, str]:
     return {c["tag"]: c["label"] for c in data["results"]}
 
 
+_PREDICTED = {"1": True, "0": False}
+
+
+def parse_ad(ad: dict) -> dict:
+    """Flatten one raw Adzuna ad into the fields we keep. HTML is cleaned later."""
+    return {
+        "id": str(ad["id"]),
+        "title": ad.get("title"),
+        "company": (ad.get("company") or {}).get("display_name"),
+        "location": (ad.get("location") or {}).get("display_name"),
+        "category": (ad.get("category") or {}).get("tag"),
+        "description": ad.get("description"),
+        "salary_min": ad.get("salary_min"),
+        "salary_max": ad.get("salary_max"),
+        "salary_is_predicted": _PREDICTED.get(str(ad.get("salary_is_predicted"))),
+        "url": ad.get("redirect_url"),
+        "created": ad.get("created"),
+    }
+
+
