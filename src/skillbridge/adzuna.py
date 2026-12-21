@@ -2,6 +2,7 @@
 
 import os 
 import httpx 
+import time 
 
 BASE = "https://api.adzuna.com/v1/api/jobs/gb"
 
@@ -42,3 +43,14 @@ def parse_ad(ad: dict) -> dict:
     }
 
 
+def fetch_category(category: str, pages: int, per_page: int = 50, pause: float = 3.0) -> list[dict]:
+    """Fetch up to pages * per_page raw ads from one category, newest first"""
+    ads: list[dict] = [] 
+    for page in range(1, pages + 1):
+        params = {"category": category, "results_per_page": per_page, "sort_by": "date"}
+        results = get_json(f"search/{page}", params).get("results", [])
+        ads.extend(results)
+        if len(results) < per_page:
+            break
+        time.sleep(pause)
+    return ads 
