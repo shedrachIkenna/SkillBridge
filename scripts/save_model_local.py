@@ -1,4 +1,5 @@
 """Save the MiniLM PyFunc locally with MLflow, load it back, and check its output."""
+import os 
 import shutil
 from pathlib import Path
 
@@ -6,6 +7,8 @@ import mlflow
 import pandas as pd
 
 from skillbridge.pyfunc import MiniLMEmbedder
+
+os.environ["MLFLOW_LOG_UV_FILES"] = "false"  # package only pinned requirements, not uv.lock
 
 WEIGHTS = "models/paraphrase-MiniLM-L3-v2"
 OUT = Path("build/embedder_local")
@@ -17,7 +20,7 @@ def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     mlflow.pyfunc.save_model(
         path=str(OUT),
-        python_model=MiniLMEmbedder(),
+        python_model="serving/embedder_model.py",
         artifacts={"model_dir": WEIGHTS},
         code_paths=["src/skillbridge"],
         pip_requirements=PIP,
