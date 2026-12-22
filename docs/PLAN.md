@@ -209,6 +209,7 @@ The biggest risk is Free Edition limits, so M0 checks them before anything is bu
 | Real user testing counts as MSc research | Unknown | Ask your supervisor before M6 whether ethics approval is needed |
 | MSc deadlines eat project time | High | Milestones are small; slip the date, never cut the deliverable |
 | LLM costs | Low | Small model, top 3 explanations only, cache by CV hash during a session |
+| Adzuna free key is limited to 25 test calls | Certain (seen 22 Dec 2026) | MVP data already fetched; activate the API Access plan (500 calls/day, card required) before M10 |
 
 ## Working rules
 
