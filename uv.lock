@@ -3236,8 +3236,8 @@ requires-dist = [
     { name = "mlflow", specifier = "==3.12.0" },
     { name = "pandas", specifier = "==2.3.3" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "torch", specifier = ">=2.16.0" },
-    { name = "transformers", specifier = ">=5.27.1" },
+    { name = "torch", specifier = "==2.16.0" },
+    { name = "transformers", specifier = "==5.27.1" },
 ]
 
 [package.metadata.requires-dev]
