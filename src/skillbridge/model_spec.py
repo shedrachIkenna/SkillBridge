@@ -3,7 +3,14 @@ import pandas as pd
 
 WEIGHTS = "models/paraphrase-MiniLM-L3-v2"
 MODEL_CODE = "serving/embedder_model.py"
-PIP = ["mlflow==3.12.0", "torch==2.16.0", "transformers==5.27.1", "tokenizers==0.23.3", "pandas==2.3.3"]
+PIP = [
+    "--extra-index-url https://download.pytorch.org/whl/cpu",
+    "mlflow==3.12.0",
+    "torch==2.16.0+cpu",
+    "transformers==5.27.1",
+    "tokenizers==0.23.3",
+    "pandas==2.3.3",
+]
 EXAMPLE = pd.DataFrame({"text": ["Python, SQL, pandas", "Deep learning with PyTorch"]})
 
 
