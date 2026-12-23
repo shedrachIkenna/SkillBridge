@@ -23,3 +23,5 @@ EOF
 build/
 
 mlflow.db
+
+data/processed/
