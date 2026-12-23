@@ -37,3 +37,21 @@ Answer: to be tested in M2 by serving the embedder, then trying a second endpoin
 - No compute env vars: the M10 job needs secrets or job parameters for keys.
 - Serverless versions (11 Dec 2026): python 3.12.3, mlflow-skinny 3.12.0 (full mlflow not installed), pandas 2.3.3, databricks-sdk 0.122.0, torch and transformers not installed.
 - Pins for M2: mlflow==3.12.0, pandas==2.3.3; torch and transformers to be chosen and pinned in M2.
+
+
+
+## M2 findings: embedding endpoint (tested 23 Dec 2026)
+- Endpoints run on x86_64 Linux; serverless notebooks run on aarch64 (ARM) Linux.
+- Plain `torch==2.16.0` on Linux installs the CUDA build (about 3 GB of nvidia libs).
+- That CUDA build segfaults on the CPU endpoint at the first predict, inside
+  `torch.cuda.is_current_stream_capturing` (called by transformers when building the attention mask).
+  The same model worked in an ARM notebook, so a notebook test does not prove the endpoint works.
+- Fix: model requirements use `--extra-index-url https://download.pytorch.org/whl/cpu`
+  and `torch==2.16.0+cpu`. The endpoint build can reach that index. Served as model version 2.
+- Cold start from zero: about 1.5 min. The Databricks SDK read timeout is 60 s,
+  so the first request after idle fails. M4 needs a longer timeout and a "warming up" state.
+- Warm request: about 0.2 s for 3 texts. Endpoint vectors match local (cosine 1.0).
+- Debug method: set `PYTHONFAULTHANDLER=1` in the served entity's `environment_vars`;
+  a segfault then prints the Python stack in the endpoint logs.
+- Error text "model server has crashed ... maximum request limit" can mean a real crash:
+  check the logs for SIGSEGV before assuming a cold start.
