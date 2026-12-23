@@ -42,15 +42,6 @@ sdf.write.mode("overwrite").saveAsTable("workspace.skillbridge.job_embeddings")
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC SELECT count(*) AS n, count(DISTINCT id) AS ids,
-# MAGIC        min(size(embedding)) AS d_min, max(size(embedding)) AS d_max,
-# MAGIC        count(*) - count(e.id) AS missing_in_jobs
-# MAGIC FROM workspace.skillbridge.job_embeddings e
-# MAGIC LEFT ANTI JOIN workspace.skillbridge.jobs_clean j ON e.id = j.id
-
-# COMMAND ----------
-
-# MAGIC %sql
 # MAGIC SELECT count(*) AS n, count(DISTINCT e.id) AS ids,
 # MAGIC        min(size(e.embedding)) AS d_min, max(size(e.embedding)) AS d_max,
 # MAGIC        count(j.id) AS matched_jobs
