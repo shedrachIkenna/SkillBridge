@@ -65,14 +65,14 @@ Goal: a clean table of real UK job ads.
 
 Goal: MiniLM served as a live endpoint. Two weeks because of Christmas.
 
-- [ ] Download `paraphrase-MiniLM-L3-v2` and save it with `save_pretrained`
-- [ ] Write the PyFunc class with `load_context` and `predict`, using mean pooling that skips padding through the attention mask
-- [ ] Write a test: your vectors match the `sentence-transformers` library with cosine similarity above 0.999
-- [ ] Log with an input example, register as `skillbridge.embedder` version 1
-- [ ] Serve on CPU with scale to zero
-- [ ] Batch embed all ads into `job_embeddings`, then export them as a Parquet file
+- [x] Download `paraphrase-MiniLM-L3-v2` and save it with `save_pretrained`
+- [x] Write the PyFunc class with `load_context` and `predict`, using mean pooling that skips padding through the attention mask
+- [x] Write a test: your vectors match the `sentence-transformers` library with cosine similarity above 0.999
+- [x] Log with an input example, register as `skillbridge.embedder` (version 2 is served: version 1 used CUDA torch and segfaulted on the CPU endpoint, see `docs/m0_findings.md`)
+- [x] Serve on CPU with scale to zero
+- [x] Batch embed all ads into `job_embeddings`, then export them as a Parquet file
 
-**Deliverable:** live endpoint answering a test request, passing test, registered model version 1, and `job_embeddings` table.
+**Deliverable:** live endpoint answering a test request, passing test, registered model version 2, and `job_embeddings` table. Done 23 Dec 2026.
 
 ### M3. Skill extraction (4 to 10 Jan)
 
