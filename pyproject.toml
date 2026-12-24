@@ -9,17 +9,15 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.18.0",
-    "databricks-sdk>=0.175.0",
     "fastapi>=0.163.2",
     "httpx>=0.29.0",
-    "mlflow==3.12.0",
+    "mlflow-skinny==3.12.0",
     "numpy>=2.5.5",
     "pandas==2.3.3",
+    "pyarrow>=23.0.1",
     "pypdf>=7.4.2",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.37",
-    "torch==2.16.0",
-    "transformers==5.27.1",
     "uvicorn>=0.58.0",
 ]
 
@@ -36,3 +34,12 @@ dev = [
     "pytest>=9.2.0",
     "sentence-transformers>=6.3.0",
 ]
+pipeline = [
+    "databricks-sdk>=0.180.0",
+    "mlflow==3.12.0",
+    "torch==2.16.0",
+    "transformers==5.27.1",
+]
+
+[tool.uv]
+default-groups = ["dev", "pipeline"]
