@@ -1,0 +1,25 @@
+Tom Hargreaves
+Sheffield | tom.hargreaves@example.com | 07700 900102
+
+Mechanical Engineering graduate (MEng) looking for a graduate engineer role in manufacturing or automotive.
+
+Education
+MEng Mechanical Engineering, University of Sheffield, 2022 to 2026, 2:1
+Modules: Thermodynamics, Fluid Mechanics, Finite Element Analysis, Control Systems, Materials Science
+
+Experience
+Summer Engineering Intern, Precision Castings Ltd, Rotherham (June to September 2025)
+- Designed jigs and fixtures in SolidWorks and produced engineering drawings to BS 8888.
+- Ran FEA stress analysis in ANSYS to cut bracket weight by 18%.
+- Supported root cause analysis using 5 Whys and FMEA on a recurring casting defect.
+- Helped introduce lean manufacturing and 5S on the finishing line.
+
+Final year project
+Formula Student car, suspension team lead
+- Modelled suspension geometry in MATLAB and Simulink.
+- Machined parts on a manual lathe and CNC mill; used GD&T on all drawings.
+- Validated a CFD model of the side pods in Star-CCM+.
+
+Skills
+AutoCAD, SolidWorks, Fusion 360, ANSYS, MATLAB, Microsoft Excel, technical drawing, project management
+Full UK driving licence.

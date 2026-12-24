@@ -1,0 +1,20 @@
+# Two column layout: text left of " | " goes in the left column, text right of it in the right column.
+Priya Shah | PROFILE
+London | Final year Computer Science student
+priya.shah@example.com | seeking a software engineering
+07700 900105 | graduate role.
+ |
+SKILLS | EXPERIENCE
+Languages: Java, Python, | Software Engineering Intern,
+TypeScript, Go | Fintech startup, London, summer 2025
+Frameworks: Spring Boot, | - Built REST APIs in Spring Boot
+React, Node.js | backed by PostgreSQL.
+Cloud: AWS (EC2, S3, | - Wrote unit tests with JUnit
+Lambda), Terraform | and raised coverage to 85%.
+Tools: Git, Docker, | - Deployed services on AWS Lambda
+Kubernetes, Jira | using Terraform.
+ |
+EDUCATION | PROJECTS
+BSc Computer Science, | Study planner web app in React
+King's College London, | and TypeScript with a Node.js API.
+2023 to 2026 | Kubernetes cluster on Raspberry Pis.

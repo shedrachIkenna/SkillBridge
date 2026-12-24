@@ -1,0 +1,21 @@
+Dr Hannah Moore
+Cambridge | hannah.moore@example.com | 07700 900108
+
+Molecular biologist (PhD) moving into industry: assay development or QC in biotech.
+
+Education
+PhD Molecular Biology, University of Cambridge, 2022 to 2026
+MSci Biochemistry, University of Nottingham, 2018 to 2022
+
+Research experience
+- Developed and validated qPCR and ELISA assays for biomarker detection.
+- Cultured mammalian cell lines (HEK293, CHO) under aseptic technique.
+- Used CRISPR-Cas9 to build knockout cell lines; confirmed by Western blot and Sanger sequencing.
+- Analysed RNA-seq data in R (DESeq2) and plotted results with ggplot2.
+- Wrote SOPs and worked to GMP and ISO 17025 standards during an industry placement.
+
+Publications
+Two first author papers on stress response pathways (2025, 2026).
+
+Skills
+Flow cytometry, confocal microscopy, statistical analysis in GraphPad Prism, R, Python (basic), LIMS

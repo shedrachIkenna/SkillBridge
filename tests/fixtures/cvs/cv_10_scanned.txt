@@ -1,0 +1,2 @@
+# Scanned CV: the PDF for this file must contain NO text layer, only drawn shapes,
+# like a photo or scan of a paper CV. Expected trial result: "no text found in the PDF".

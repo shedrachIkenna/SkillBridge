@@ -1,0 +1,19 @@
+Daniel Price
+Bristol | daniel.price@example.com | 07700 900104
+
+Career changer moving from retail management into data analysis.
+
+Training
+Data Analytics Bootcamp, 12 weeks, 2026
+- Learned Excel (pivot tables, VLOOKUP), SQL and Power BI.
+- Capstone: built a sales dashboard for a mock retailer using Power BI and DAX.
+Google Data Analytics Certificate, 2025
+
+Experience
+Store Manager, Tesco Express, Bristol (2018 to 2026)
+- Managed a team of 14 and a weekly turnover of 85,000 pounds.
+- Used stock reports every week to reduce waste by 12%.
+- Built rota and sales tracking spreadsheets in Excel for the area manager.
+
+Education
+A levels: Maths (B), Business (B), Geography (C)
