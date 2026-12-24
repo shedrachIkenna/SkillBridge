@@ -13,8 +13,48 @@ Upload your CV and get UK job ads that match your skills by meaning, not keyword
 
 **Not in the MVP:** salary model, skill gap explanations, evaluation suite, nightly pipeline, monitoring.
 
-## Privacy
-CVs are processed in memory and never stored or logged. Nothing about the user is kept.
+## Live API
+
+Base URL: `https://shedrach-skillbridge-api.hf.space` (FastAPI docs at `/docs`)
+
+```bash
+curl -s https://shedrach-skillbridge-api.hf.space/health
+# {"status":"ok","jobs":4838}
+
+curl -s -F "file=@your_cv.pdf" https://shedrach-skillbridge-api.hf.space/match
+```
+
+`POST /match` returns the skills found in the CV and the 10 closest UK job ads:
+
+```json
+{
+  "skills": ["Molecular biology", "assay development", "qPCR", "ELISA", "..."],
+  "matches": [
+    {"title": "Applications Scientist, mRNA", "company": "...", "location": "Oxford, Oxfordshire",
+     "salary_min": null, "salary_max": null, "salary_is_predicted": null,
+     "url": "https://www.adzuna.co.uk/jobs/land/ad/...", "score": 0.524}
+  ]
+}
+```
+
+| Status | Meaning |
+|---|---|
+| 200 | Matches returned (or an empty list and a message if no hard skills were found) |
+| 400 | Not a readable PDF, or a scanned CV with no text |
+| 413 | PDF larger than 5 MB |
+| 502 | Skill extraction failed; try again |
+| 503 | The embedding model is waking up from idle (about 1 to 2 minutes); retry after `Retry-After` seconds |
+
+Privacy: the CV is processed in memory and never stored or logged. Its text is sent to the Claude API
+(Anthropic) to extract skills; only the skill list is sent to the embedding model.
+
+Deploy: `uv run python scripts/deploy_space.py` (needs `HF_TOKEN` and `DATABRICKS_TOKEN_SPACE` in `.env`).
+
+Privacy: the CV is processed in memory and never stored or logged. Its text is sent to the Claude API
+(Anthropic) to extract skills; only the skill list is sent to the embedding model.
+
+Deploy: `uv run python scripts/deploy_space.py` (needs `HF_TOKEN` and `DATABRICKS_TOKEN_SPACE` in `.env`).
+
 
 ## Run locally
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
