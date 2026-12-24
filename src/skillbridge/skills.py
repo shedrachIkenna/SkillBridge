@@ -1,5 +1,6 @@
 """Skill extraction from CV text: reply parsing (the Claude call comes next)."""
 import json
+import re
 from functools import lru_cache
 from typing import Any
 
@@ -56,3 +57,18 @@ def extract_skills(cv_text: str, client: Any = None, prompt: Any = None) -> list
     if resp.stop_reason != "end_turn":
         raise RuntimeError(f"model stopped early: {resp.stop_reason}")
     return parse_skills("".join(b.text for b in resp.content if b.type == "text"))
+
+def _squeeze(text: str) -> str:
+    """Lower case and collapse all whitespace (including line breaks) to single spaces."""
+    return " ".join(text.split()).lower()
+
+
+def ground(skills: list[str], cv_text: str) -> tuple[list[str], list[str]]:
+    """Split skills into those found in the CV as whole words, and those not found."""
+    cv = _squeeze(cv_text)
+    kept: list[str] = []
+    dropped: list[str] = []
+    for skill in skills:
+        pattern = r"(?<!\w)" + re.escape(_squeeze(skill)) + r"(?!\w)"
+        (kept if re.search(pattern, cv) else dropped).append(skill)
+    return kept, dropped
