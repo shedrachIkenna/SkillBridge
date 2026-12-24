@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import logging
 import pytest
 from fastapi.testclient import TestClient
 from fpdf import FPDF
@@ -62,3 +63,13 @@ def test_warming_is_503_with_retry_after(client, monkeypatch):
     monkeypatch.setattr(api, "embed_remote", warming)
     resp = upload(client, make_pdf("I use Python"))
     assert resp.status_code == 503 and resp.headers["Retry-After"] == "60"
+
+
+def test_cv_text_never_logged_printed_or_returned(client, caplog, capsys):
+    caplog.set_level(logging.DEBUG)
+    marker = "Zyxquorbit Plimsoll, 12 Fake Street"   # stands in for personal details
+    resp = upload(client, make_pdf(f"{marker}. I use Python"))
+    out = capsys.readouterr()
+    assert resp.status_code == 200
+    for place in (caplog.text, out.out, out.err, resp.text):
+        assert "Zyxquorbit" not in place
