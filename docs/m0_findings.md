@@ -56,4 +56,12 @@ Answer: to be tested in M2 by serving the embedder, then trying a second endpoin
 - Error text "model server has crashed ... maximum request limit" can mean a real crash:
   check the logs for SIGSEGV before assuming a cold start.
 
-  
+
+## M4 findings: backend (tested 24 Dec 2026)
+- On a cold start the endpoint's REST URL holds the request open (no 503); the backend gives up after 30 s
+  and returns 503 with Retry-After: 60. The request still wakes the endpoint.
+- mlflow-skinny 3.12.0 can load prompts from the Unity Catalog registry, so the backend does not need full MLflow.
+- Do not switch a local venv from full mlflow to mlflow-skinny: uninstalling mlflow deletes skinny's files
+  (same folder). Fresh installs, as in Docker, are fine.
+- Backend image: about 440 MB of packages (pyarrow is the largest), no torch. Built on HF's x86 servers.
+- The Space uses its own Databricks token (DATABRICKS_TOKEN_SPACE). Renew it before it expires.

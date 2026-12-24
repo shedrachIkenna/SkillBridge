@@ -90,14 +90,14 @@ Goal: CV text in, clean skill list out.
 
 Goal: one public endpoint that does the full match.
 
-- [ ] FastAPI app with `GET /health` and `POST /match` (PDF upload, returns the top 10 jobs)
-- [ ] Load job embeddings from the Parquet file into memory at start up
-- [ ] Call the embedding endpoint with the Databricks token from an environment variable, never in code
-- [ ] Delete the CV text after each request. Store nothing about the user
-- [ ] Return a clear error when the endpoint is still waking up from scale to zero
-- [ ] Deploy with Docker to Render or a Hugging Face Space
+- [x] FastAPI app with `GET /health` and `POST /match` (PDF upload, returns the top 10 jobs)
+- [x] Load job embeddings from the Parquet file into memory at start up
+- [x] Call the embedding endpoint with the Databricks token from an environment variable, never in code
+- [x] Delete the CV text after each request. Store nothing about the user
+- [x] Return a clear error when the endpoint is still waking up from scale to zero
+- [x] Deploy with Docker to Render or a Hugging Face Space
 
-**Deliverable:** public API URL, a `curl` example in the README that returns 10 matches.
+**Deliverable:** public API URL, a `curl` example in the README that returns 10 matches. Done 24 Dec 2026: https://shedrach-skillbridge-api.hf.space
 
 ### M5. Frontend and launch (18 to 24 Jan)
 
