@@ -1,4 +1,4 @@
-"""Skill extraction from CV text: reply parsing (the Claude call comes next)."""
+"""Skill extraction from CV text: Claude call, reply parsing and grounding check."""
 import json
 import re
 from functools import lru_cache
@@ -8,7 +8,9 @@ import anthropic
 import mlflow
 
 MODEL = "claude-opus-5-5"
-PROMPT_URI = "prompts:/workspace.skillbridge.extract_skills/1"
+PROMPT_NAME = "workspace.skillbridge.extract_skills"
+PROMPT_VERSION = 1
+
 SCHEMA = {
     "type": "object",
     "properties": {"skills": {"type": "array", "items": {"type": "string"}}},
@@ -34,12 +36,12 @@ def parse_skills(reply: str) -> list[str]:
             clean.append(skill)
     return clean
 
-@lru_cache(maxsize=1)
-def load_prompt() -> Any:
-    """Load the pinned prompt version from the registry, once per process."""
+@lru_cache(maxsize=4)
+def load_prompt(version: int = PROMPT_VERSION) -> Any:
+    """Load one prompt version from the registry, once per process per version."""
     mlflow.set_tracking_uri("databricks")
     mlflow.set_registry_uri("databricks-uc")
-    return mlflow.genai.load_prompt(PROMPT_URI)
+    return mlflow.genai.load_prompt(f"prompts:/{PROMPT_NAME}/{version}")
 
 
 def extract_skills(cv_text: str, client: Any = None, prompt: Any = None) -> list[str]:
