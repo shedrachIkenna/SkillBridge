@@ -1,0 +1,13 @@
+.env
+.env.*
+.git
+.venv
+data/cvs
+data/raw
+models
+build
+mlruns
+mlflow.db
+spikes
+notebooks
+**/__pycache__
