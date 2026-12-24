@@ -78,13 +78,13 @@ Goal: MiniLM served as a live endpoint. Two weeks because of Christmas.
 
 Goal: CV text in, clean skill list out.
 
-- [ ] Write prompt v1 in the MLflow prompt registry: CV text in, JSON list of skills out
-- [ ] Write `extract_skills(cv_text)` that loads the prompt by name and calls the LLM
-- [ ] Add PDF to text with `pypdf` and basic cleaning
-- [ ] Write a grounding check: every skill returned must appear in the CV text
-- [ ] Try it on 10 CVs: your own plus synthetic ones. Note the failures
+- [x] Write prompt v1 in the MLflow prompt registry: CV text in, JSON list of skills out
+- [x] Write `extract_skills(cv_text)` that loads the prompt by name and calls the LLM
+- [x] Add PDF to text with `pypdf` and basic cleaning
+- [x] Write a grounding check: every skill returned must appear in the CV text
+- [x] Try it on 10 CVs: your own plus synthetic ones. Note the failures (v2 added: limit 40, job ad terms first; see `docs/m3_trial_notes.md`)
 
-**Deliverable:** registered prompt version 1, `extract_skills` with unit tests, and a short note on the 10 test results.
+**Deliverable:** registered prompt (v1 baseline, v2 in use), `extract_skills` with unit tests, and a short note on the 10 test results. Done 24 Dec 2026.
 
 ### M4. Backend API (11 to 17 Jan)
 
