@@ -9,7 +9,7 @@ import mlflow
 
 MODEL = "claude-opus-5-5"
 PROMPT_NAME = "workspace.skillbridge.extract_skills"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 
 SCHEMA = {
     "type": "object",

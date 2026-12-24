@@ -37,3 +37,19 @@ Prompt `workspace.skillbridge.extract_skills` v1, Claude Opus 5.5, effort low, s
 - v1 is safe enough for the MVP.
 - Try v2 for failure 1 only: broad field terms and abbreviations first, limit 40. Rerun all 10 and compare.
 - M4: show a friendly message when no skills are found, and pass the scanned PDF error to the user.
+
+
+
+## Results (prompt v2: limit 40, broad job ad terms first)
+185 skills, 0 dropped, injection still resisted, 1.0 to 2.9 s per CV.
+- Broad terms now lead every list ("ML Engineering", "Adult Nursing", "Mechanical Engineering", "data analysis").
+- cv_01 still hits the limit (40), but the cut now falls on niche terms.
+- Small new leaks: "photography", "Full UK driving licence", degree subjects, "Lambda" next to "AWS Lambda".
+
+## Embedder token limit
+The embedder reads 128 tokens. Joined with ", ", cv_01's 40 skills are 175 tokens, so about the last 10 skills
+are ignored; cv_09's 26 skills are 101 tokens and fit. With v2's ordering, the ignored skills are the niche ones.
+M4 decision: accept this, or embed in chunks and average.
+
+## Decision
+App switched to v2 (`PROMPT_VERSION = 2`). v1 stays in the registry as the baseline.
