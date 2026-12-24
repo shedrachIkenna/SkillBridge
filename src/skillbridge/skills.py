@@ -1,6 +1,19 @@
 """Skill extraction from CV text: reply parsing (the Claude call comes next)."""
 import json
+from functools import lru_cache
+from typing import Any
 
+import anthropic
+import mlflow
+
+MODEL = "claude-opus-5-5"
+PROMPT_URI = "prompts:/workspace.skillbridge.extract_skills/1"
+SCHEMA = {
+    "type": "object",
+    "properties": {"skills": {"type": "array", "items": {"type": "string"}}},
+    "required": ["skills"],
+    "additionalProperties": False,
+}
 
 def parse_skills(reply: str) -> list[str]:
     """Turn the model's JSON reply into a list of unique, tidy skills."""
@@ -19,3 +32,27 @@ def parse_skills(reply: str) -> list[str]:
             seen.add(skill.lower())
             clean.append(skill)
     return clean
+
+@lru_cache(maxsize=1)
+def load_prompt() -> Any:
+    """Load the pinned prompt version from the registry, once per process."""
+    mlflow.set_tracking_uri("databricks")
+    mlflow.set_registry_uri("databricks-uc")
+    return mlflow.genai.load_prompt(PROMPT_URI)
+
+
+def extract_skills(cv_text: str, client: Any = None, prompt: Any = None) -> list[str]:
+    """Ask Claude for the skills in a CV and return them as a clean list."""
+    client = client or anthropic.Anthropic()
+    prompt = prompt or load_prompt()
+    resp = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=4000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+        messages=[{"role": "user", "content": prompt.format(cv_text=cv_text)}],
+    )
+    if resp.stop_reason != "end_turn":
+        raise RuntimeError(f"model stopped early: {resp.stop_reason}")
+    return parse_skills("".join(b.text for b in resp.content if b.type == "text"))

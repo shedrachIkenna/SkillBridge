@@ -55,3 +55,5 @@ Answer: to be tested in M2 by serving the embedder, then trying a second endpoin
   a segfault then prints the Python stack in the endpoint logs.
 - Error text "model server has crashed ... maximum request limit" can mean a real crash:
   check the logs for SIGSEGV before assuming a cold start.
+
+  
