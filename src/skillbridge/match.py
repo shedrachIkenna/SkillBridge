@@ -34,5 +34,5 @@ def top_k(index: JobIndex, query: list[float], k: int = 10) -> list[dict]:
     """Return the k closest ads as plain dicts, best first, with a score."""
     scores = index.vectors @ normalise(np.asarray(query, dtype=np.float32))
     best = np.argsort(-scores)[:k]
-    rows = index.jobs.iloc[best].assign(score=scores[best].round(4))
+    rows = index.jobs.iloc[best].assign(score=scores[best].astype(float).round(4))
     return rows.astype(object).where(rows.notna(), None).to_dict(orient="records")
