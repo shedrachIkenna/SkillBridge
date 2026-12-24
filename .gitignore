@@ -25,3 +25,4 @@ build/
 mlflow.db
 
 data/processed/
+data/cvs/
